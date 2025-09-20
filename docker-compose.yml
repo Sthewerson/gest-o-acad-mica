@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    container_name: escola_db
+    environment:
+      POSTGRES_DB: escola
+      POSTGRES_USER: escola
+      POSTGRES_PASSWORD: escola
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U escola -d escola"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
